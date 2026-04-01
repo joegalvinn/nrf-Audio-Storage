@@ -1,0 +1,18 @@
+/ {
+    /delete-node/ fstab;
+};
+
+/delete-node/ &storage_partition;
+
+&flash0 {
+    partitions {
+        compatible = "fixed-partitions";
+        #address-cells = <1>;
+        #size-cells = <1>;
+
+        littlefs_storage: partition@e0000 {
+            label = "storage";
+            reg = <0x000e0000 0x20000>;  /* 128KB */
+        };
+    };
+};
